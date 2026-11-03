@@ -7,12 +7,12 @@
   "redirects": [
     {
       "source": "/order",
-      "destination": "https://portal.dot-physical.net/order",
+      "destination": "https://portal.workoccmed.com/order",
       "permanent": false
     },
     {
       "source": "/order/:path*",
-      "destination": "https://portal.dot-physical.net/order/:path*",
+      "destination": "https://portal.workoccmed.com/order/:path*",
       "permanent": false
     },
     {
