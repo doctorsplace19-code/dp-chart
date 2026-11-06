@@ -389,7 +389,7 @@
       <ul class="policy-list">
         <li>WorkOccMed LLC operates in accordance with 49 CFR Part 390 (Federal Motor Carrier Safety Regulations) governing physical qualification of commercial motor vehicle drivers.</li>
         <li>The platform is designed to capture and transmit only the data elements required by the FMCSA Medical Examination Results form (MCSA-5875) and the National Registry API specification.</li>
-        <li>All examination records include the FMCSA-assigned National Registry Number (NRN) of the certifying Medical Examiner. The platform rejects submissions for Medical Examiners whose NRN is not on record as active and valid.</li>
+        <li>All examination records include the FMCSA-assigned National Registry Number (NRN) of the certifying Medical Examiner. The platform performs a real-time lookup against the FMCSA National Registry API to verify NRN validity before each submission; records are rejected if the NRN is not active and valid at the time of transmittal.</li>
         <li>The Company complies with the Health Insurance Portability and Accountability Act (HIPAA) Privacy Rule and Security Rule. A Notice of Privacy Practices is maintained and made available to patients upon request.</li>
       </ul>
     </div>
@@ -539,6 +539,144 @@
     </div>
   </div>
 
+  <!-- Section 6 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">§ 6</span>
+      <span class="section-title">Security Incident Response and Breach Notification</span>
+      <span class="req-cite">Requirement 1</span>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">6.1 Incident Classification</div>
+      <ul class="policy-list">
+        <li>A security incident is defined as any confirmed or reasonably suspected unauthorized access to, acquisition of, use of, or disclosure of driver examination data or Medical Examiner credentials maintained on the WorkOccMed platform.</li>
+        <li>Incidents are classified as: <strong>Low</strong> (no PHI or examination data exposed, no regulatory impact), <strong>Moderate</strong> (limited exposure, contained, no confirmed unauthorized use), or <strong>High</strong> (confirmed unauthorized access to driver PHI or FMCSA submission records).</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">6.2 Internal Response Procedures</div>
+      <ul class="policy-list">
+        <li>Upon discovery of a potential security incident, the Company's Technical Director is notified within <strong>2 hours</strong>. An internal incident log is opened immediately documenting the nature, scope, discovery time, and initial containment actions.</li>
+        <li>Affected systems are isolated within 4 hours of confirmed incident classification to prevent further unauthorized access. Access credentials suspected of compromise are revoked immediately.</li>
+        <li>A root cause analysis is completed within 5 business days of containment. Findings and remediation steps are documented in the incident log.</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">6.3 External Notification</div>
+      <ul class="policy-list">
+        <li>In the event of a confirmed breach of unsecured PHI as defined under the HIPAA Breach Notification Rule (45 CFR §§ 164.400–414), affected individuals are notified without unreasonable delay and no later than <strong>60 calendar days</strong> following discovery.</li>
+        <li>The FMCSA National Registry program office is notified by email within <strong>72 hours</strong> of any confirmed breach involving FMCSA-submitted examination records, including the scope of affected records and remediation status.</li>
+        <li>If a breach affects 500 or more individuals in a state or jurisdiction, the applicable Secretary of Health and Human Services notification is filed pursuant to HIPAA requirements.</li>
+        <li>Affected Medical Examiners are individually notified by email within 48 hours of confirmed breach confirmation, detailing which examination records were involved and what protective actions have been taken.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section 7 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">§ 7</span>
+      <span class="section-title">Medical Examiner Enrollment and Credential Verification</span>
+      <span class="req-cite">Requirement 2</span>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">7.1 Enrollment Process</div>
+      <ul class="policy-list">
+        <li>Medical Examiners may register with the WorkOccMed platform by providing their FMCSA National Registry Number (NRN), full legal name, practice name and address, DEA or state license number, and a valid professional email address.</li>
+        <li>Upon submission of registration information, the platform performs an <strong>automated real-time lookup</strong> against the FMCSA National Registry public search API to confirm the NRN is active, valid, and associated with the registrant's name before the account is provisioned.</li>
+        <li>Registration is rejected and the applicant is notified if: (a) the NRN is not found in the National Registry, (b) the NRN is listed as expired or inactive, or (c) the name on the application does not match the name on record with FMCSA.</li>
+        <li>Approved accounts are activated only after email verification by the registrant. A Company administrator reviews and confirms each new ME enrollment within one business day of email verification.</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">7.2 Ongoing Credential Monitoring</div>
+      <ul class="policy-list">
+        <li>The platform performs an automated NRN status check against the FMCSA National Registry API for all active Medical Examiner accounts on a <strong>weekly basis</strong>. Accounts whose NRN returns as expired, revoked, or inactive are automatically suspended from submitting new examination records pending review.</li>
+        <li>Medical Examiners whose certification status changes are notified by email within 24 hours of detection. The Company's Compliance Officer reviews all suspended accounts within one business day to determine appropriate action.</li>
+        <li>Examinations submitted by a Medical Examiner prior to credential expiration are unaffected; only new submissions are blocked pending reinstatement of an active NRN.</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">7.3 Offboarding</div>
+      <ul class="policy-list">
+        <li>When a Medical Examiner terminates their affiliation with WorkOccMed, their account is deactivated within 24 hours of written notice. All previously submitted examination records associated with their NRN remain in the platform archive for the required retention period and are accessible to the examiner upon written request for up to 7 years.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section 8 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">§ 8</span>
+      <span class="section-title">Error Correction and Amendment of Submitted Records</span>
+      <span class="req-cite">Requirement 4</span>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">8.1 Pre-Submission Correction</div>
+      <ul class="policy-list">
+        <li>Prior to final authorization and FMCSA submission, a Medical Examiner may edit any field of an examination record within the platform. A complete audit trail of all pre-submission edits is maintained, including the field changed, prior value, new value, timestamp, and user ID.</li>
+        <li>The platform requires explicit final authorization by the certifying Medical Examiner before initiating FMCSA transmission. This authorization step is not delegable to front desk or administrative staff.</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">8.2 Post-Submission Amendment</div>
+      <ul class="policy-list">
+        <li>Once an examination record has been successfully transmitted to the FMCSA National Registry, it is locked against direct editing. A Medical Examiner who identifies an error in a submitted record must submit a formal amendment request through the platform's Amendment Request workflow.</li>
+        <li>Amendment requests require the Medical Examiner to identify the specific field(s) requiring correction, the correct value(s), and the clinical or factual basis for the amendment. The request is logged with a timestamp and the ME's authenticated identity.</li>
+        <li>The Company's Compliance Officer reviews each amendment request within one business day. Approved amendments are transmitted to the FMCSA National Registry via the applicable correction or update API endpoint. The platform records the FMCSA confirmation of the amendment and notifies the Medical Examiner upon completion.</li>
+        <li>Amendments that cannot be resolved through the FMCSA API are escalated by the Compliance Officer to FMCSA directly, with written documentation provided to the Medical Examiner.</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">8.3 Audit Trail Retention</div>
+      <ul class="policy-list">
+        <li>All pre-submission edits, post-submission amendments, and associated FMCSA responses are retained in the platform's audit log for a minimum of <strong>7 years</strong> from the date of the original examination. These records are available to FMCSA upon request.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section 9 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">§ 9</span>
+      <span class="section-title">Data Disposition and Record Continuity</span>
+      <span class="req-cite">Requirement 1</span>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">9.1 Medical Examiner Departure</div>
+      <ul class="policy-list">
+        <li>When a Medical Examiner discontinues use of the WorkOccMed platform, their examination records are retained in the platform archive for the full 7-year retention period regardless of account status. The examiner retains the right to request a complete export of their examination records in standard format (PDF and JSON) at any time during the retention period.</li>
+        <li>Exported records include all submitted data fields, FMCSA confirmation numbers, submission timestamps, and amendment history. Exports are provided within 5 business days of a written request.</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">9.2 Platform Discontinuation</div>
+      <ul class="policy-list">
+        <li>In the event WorkOccMed LLC ceases operations or discontinues the examiner platform, the Company will provide no less than <strong>90 days written notice</strong> to all active Medical Examiners and to the FMCSA National Registry program office.</li>
+        <li>During the wind-down period, each Medical Examiner will be provided a complete export of their examination records. The Company will arrange for records to be transferred to a compliant third-party storage provider or directly to each Medical Examiner in a mutually agreed format, ensuring no loss of records required under federal retention mandates.</li>
+        <li>If the Company is acquired or the platform is transferred to a successor entity, Medical Examiners will be notified in writing no less than 30 days prior to the transition. The successor entity assumes all data retention and FMCSA submission obligations under these policies.</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">9.3 Scheduled Data Deletion</div>
+      <ul class="policy-list">
+        <li>Examination records are purged from active systems no earlier than 7 years from the date of examination. Prior to any scheduled deletion, the Company verifies that no active regulatory hold, audit request, or litigation hold applies to the records in question. Deletion events are logged with a timestamp and retained as a permanent audit record.</li>
+      </ul>
+    </div>
+  </div>
+
   <!-- Signature Block -->
   <div class="sig-block">
     <div class="sig-title">Authorized Certification</div>
@@ -575,7 +713,7 @@
 
   <div class="doc-footer">
     <span>WorkOccMed LLC · 226 State Street, Suite 1018, Hackensack, NJ 07601</span>
-    <span>TPO P&amp;P Manual Rev. 1.0 · September 15, 2026</span>
+    <span>TPO P&amp;P Manual Rev. 1.1 · September 29, 2026</span>
   </div>
 
 </div>

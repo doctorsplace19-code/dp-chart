@@ -357,7 +357,7 @@ export default function HomePage() {
             <div style={{ background: '#fff', border: '2px solid #16a34a', borderRadius: 16, padding: 28 }}>
               <div style={{ fontSize: 11, fontWeight: 700, color: '#16a34a', textTransform: 'uppercase' as const, letterSpacing: '.08em', marginBottom: 10 }}>Per-Examiner</div>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 6 }}>
-                <span style={{ fontSize: 42, fontWeight: 900, letterSpacing: '-0.03em', color: '#0f172a' }}>$50</span>
+                <span style={{ fontSize: 42, fontWeight: 900, letterSpacing: '-0.03em', color: '#0f172a' }}>$80</span>
                 <span style={{ fontSize: 13, color: '#64748b' }}>/mo per active examiner</span>
               </div>
               <p style={{ fontSize: 12, color: '#64748b', marginBottom: 22 }}>Billed monthly. No annual lock-in. Cancel anytime.</p>
@@ -402,7 +402,7 @@ export default function HomePage() {
           { q: 'What is a TPO and why does it matter?', a: 'A Third Party Organization (TPO) is authorized by FMCSA to transmit exam results to the National Registry on behalf of certified medical examiners. Without a TPO, each examiner must log in to the FMCSA site manually for every exam. As your TPO, we do that automatically.' },
           { q: 'Do my examiners need to do anything special?', a: 'Each NRCME-certified examiner does a one-time designation on the FMCSA National Registry site — it takes about 5 minutes. We provide step-by-step instructions inside the platform. After that, submissions are fully automatic.' },
           { q: 'What if I just need the admin software, not FMCSA submission?', a: 'You can use WorkOccMed Examiner for digital MCSA-5875 documentation and certificate generation even before FMCSA submission is active. Submissions are queued and sent automatically once your TPO setup is complete.' },
-          { q: 'How does billing work?', a: 'You\'re billed $50/month for each active NRCME-certified examiner. Front desk staff and company admins are always free. Your 14-day trial includes full functionality with no credit card required.' },
+          { q: 'How does billing work?', a: 'You\'re billed $80/month for each active NRCME-certified examiner. Front desk staff and company admins are always free. Your 14-day trial includes full functionality with no credit card required.' },
         ].map(({ q, a }) => (
           <div key={q} className="faq-item" style={{ padding: '22px 0' }}>
             <h3 style={{ fontSize: 14, fontWeight: 700, color: '#0f172a', margin: '0 0 8px' }}>{q}</h3>
@@ -417,7 +417,7 @@ export default function HomePage() {
           <h2 style={{ fontSize: 30, fontWeight: 800, color: '#fff', marginBottom: 12, letterSpacing: '-0.025em' }}>Ready to streamline your DOT physicals?</h2>
           <p style={{ color: 'rgba(255,255,255,.6)', fontSize: 15, marginBottom: 28, lineHeight: 1.6 }}>Join occupational health clinics using WorkOccMed Examiner to handle FMCSA compliance automatically.</p>
           <Link href="/register" style={{ background: '#fff', color: '#052e16', padding: '14px 32px', borderRadius: 9, fontWeight: 800, fontSize: 15, textDecoration: 'none', display: 'inline-block', letterSpacing: '-0.01em' }}>Start Your Free Trial</Link>
-          <p style={{ color: 'rgba(255,255,255,.35)', fontSize: 11, marginTop: 14 }}>14 days free · No credit card · $50/mo per examiner after trial</p>
+          <p style={{ color: 'rgba(255,255,255,.35)', fontSize: 11, marginTop: 14 }}>14 days free · No credit card · $80/mo per examiner after trial</p>
         </div>
       </div>
 
