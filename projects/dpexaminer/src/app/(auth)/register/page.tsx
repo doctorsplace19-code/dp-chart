@@ -161,7 +161,7 @@ export default function RegisterPage() {
 
             {/* Pricing note */}
             <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 8, padding: '10px 14px', fontSize: 13, color: '#15803d' }}>
-              <strong>$50/mo per NRCME-certified examiner</strong> — front desk staff are always free.
+              <strong>$80/mo per NRCME-certified examiner</strong> — front desk staff are always free.
               14-day trial starts today, cancel anytime.
             </div>
 
