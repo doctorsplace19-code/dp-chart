@@ -15,11 +15,11 @@
  * TPO ID: 2245032109 (from FMCSA welcome letter 09/15/2026, set as FMCSA_TPO_ID).
  */
 
-import { ProxyAgent } from "undici";
+import { ProxyAgent, fetch as undiciFetch } from "undici";
 
 // Primary TPO submission endpoint (from FMCSA March 2022 guidance)
 export const FMCSA_TPO_SUBMIT_URL =
-  process.env.FMCSA_API_URL ?? "https://tpo-nr.fmcsa.dot.gov/";
+  (process.env.FMCSA_API_URL ?? "https://tpo-nr.fmcsa.dot.gov/").trim();
 
 // Build a ProxyAgent from QUOTAGUARD_URL for whitelisted-IP outbound requests.
 // undici is bundled with Next.js — no extra install needed.
@@ -27,9 +27,11 @@ function buildProxyAgent(): ProxyAgent | undefined {
   const url = process.env.QUOTAGUARD_URL;
   if (!url) return undefined;
   try {
-    return new ProxyAgent(url);
-  } catch {
-    console.warn("[FMCSA] Could not create ProxyAgent from QUOTAGUARD_URL");
+    const agent = new ProxyAgent(url.trim());
+    console.log("[FMCSA] ProxyAgent created from QUOTAGUARD_URL");
+    return agent;
+  } catch (err) {
+    console.warn("[FMCSA] Could not create ProxyAgent:", err instanceof Error ? err.message : String(err));
     return undefined;
   }
 }
@@ -37,8 +39,8 @@ function buildProxyAgent(): ProxyAgent | undefined {
 // Legacy alias kept for the test-connection route
 export const FMCSA_API_URL = FMCSA_TPO_SUBMIT_URL;
 
-// TPO ID assigned by FMCSA upon approval (not the account login ID)
-export const FMCSA_TPO_ID = process.env.FMCSA_TPO_ID ?? "";
+// TPO ID assigned by FMCSA upon approval (TPO ID#: 2245032109 per welcome letter)
+export const FMCSA_TPO_ID = (process.env.FMCSA_TPO_ID ?? "").trim();
 
 // Legacy key alias (kept until FMCSA confirms what credential field they use)
 export const FMCSA_API_KEY = process.env.FMCSA_API_KEY ?? FMCSA_TPO_ID;
@@ -133,15 +135,17 @@ export async function submitExamToFMCSA(
     // whitelisted static IP. undici ProxyAgent is passed as `dispatcher`.
     const proxyAgent = buildProxyAgent();
 
-    // TPO endpoint requires XML body and whitelisted source IP (QuotaGuard proxy)
-    const response = await fetch(FMCSA_TPO_SUBMIT_URL, {
+    // TPO endpoint requires XML body and whitelisted source IP (QuotaGuard proxy).
+    // Must use undici's own fetch (not global fetch) to pass the ProxyAgent dispatcher.
+    const fetchFn = proxyAgent ? undiciFetch : fetch;
+    const response = await fetchFn(FMCSA_TPO_SUBMIT_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/xml",
         "X-TPO-ID": FMCSA_TPO_ID,
       },
       body: xmlBody,
-      // @ts-expect-error -- undici dispatcher accepted by Node.js fetch
+      // @ts-expect-error -- undici dispatcher
       ...(proxyAgent ? { dispatcher: proxyAgent } : {}),
     });
 
