@@ -8,15 +8,31 @@
  *
  * Success response: HTTP 200 + status code 902 + message "Validated/Success"
  * The URL can only be reached from a whitelisted IP address.
- * IP whitelist is managed in the FMCSA National Registry TPO profile.
+ * Outbound requests are routed through QuotaGuard (QUOTAGUARD_URL) so they
+ * exit from the whitelisted static IPs: 52.73.143.252 / 52.54.159.237.
  *
  * Status: PENDING_APPROVAL — awaiting FMCSA TPO application approval.
- * Once approved, set FMCSA_TPO_ID in .env (the TPO ID assigned by FMCSA).
+ * TPO ID: 2245032109 (from FMCSA welcome letter 09/15/2026, set as FMCSA_TPO_ID).
  */
+
+import { ProxyAgent } from "undici";
 
 // Primary TPO submission endpoint (from FMCSA March 2022 guidance)
 export const FMCSA_TPO_SUBMIT_URL =
   process.env.FMCSA_API_URL ?? "https://tpo-nr.fmcsa.dot.gov/";
+
+// Build a ProxyAgent from QUOTAGUARD_URL for whitelisted-IP outbound requests.
+// undici is bundled with Next.js — no extra install needed.
+function buildProxyAgent(): ProxyAgent | undefined {
+  const url = process.env.QUOTAGUARD_URL;
+  if (!url) return undefined;
+  try {
+    return new ProxyAgent(url);
+  } catch {
+    console.warn("[FMCSA] Could not create ProxyAgent from QUOTAGUARD_URL");
+    return undefined;
+  }
+}
 
 // Legacy alias kept for the test-connection route
 export const FMCSA_API_URL = FMCSA_TPO_SUBMIT_URL;
@@ -113,6 +129,10 @@ export async function submitExamToFMCSA(
   }
 
   try {
+    // Route through QuotaGuard HTTP proxy so the request exits from a
+    // whitelisted static IP. undici ProxyAgent is passed as `dispatcher`.
+    const proxyAgent = buildProxyAgent();
+
     // TPO endpoint requires XML body and whitelisted source IP (QuotaGuard proxy)
     const response = await fetch(FMCSA_TPO_SUBMIT_URL, {
       method: "POST",
@@ -121,6 +141,8 @@ export async function submitExamToFMCSA(
         "X-TPO-ID": FMCSA_TPO_ID,
       },
       body: xmlBody,
+      // @ts-expect-error -- undici dispatcher accepted by Node.js fetch
+      ...(proxyAgent ? { dispatcher: proxyAgent } : {}),
     });
 
     const text = await response.text();
